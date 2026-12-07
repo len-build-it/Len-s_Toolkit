@@ -75,7 +75,7 @@ Startup installs a root `CLAUDE.md` whose first line, `@AGENTS.md`, imports the 
 Claude Code loads `CLAUDE.md` automatically at session start, so no manual pointing is needed for the policy itself.
 The import works on every Claude Code version and never loads `AGENTS.md` twice, even on versions that also read `AGENTS.md` directly.
 `CLAUDE.md` also assigns Claude Code the implementing role that `AGENTS.md` describes for Gemini.
-All 57 skills are mirrored into `.claude/skills/`, the only project directory Claude Code discovers skills from.
+All 58 skills are mirrored into `.claude/skills/`, the only project directory Claude Code discovers skills from.
 The `.agents/skills/` copy stays for other agents, and `update` refreshes both copies together.
 The sample `.gitignore` excludes personal `CLAUDE.local.md` and `.claude/settings.local.json` files.
 Discovery was verified with Claude Code 2.1.283 on Windows in a fresh project prepared by `start`.
@@ -97,7 +97,7 @@ Fingerprints ignore CRLF and LF differences, so Git line-ending conversion does 
 ## What startup does
 
 - Initializes Git only when there is no enclosing repository, reporting the branch and existing edits.
-- Installs missing personal rules, 57 skills for both `.agents/skills/` and `.claude/skills/`, reusable document templates, and basic development configs.
+- Installs missing personal rules, 58 skills for both `.agents/skills/` and `.claude/skills/`, reusable document templates, and basic development configs.
 - Reports project skills it kept, toolkit skills with local edits, and toolkit skills with updates available.
 - Preserves existing files and reports differences with paths to the proposed versions.
 - Checks whether Git can resolve author and committer identity without changing your configuration.
@@ -178,7 +178,7 @@ No fictional project has been tested on an emulator or device.
 
 ## Skills and templates
 
-Len's Toolkit includes 57 skills: 24 workflow, security, and software engineering skills, 26 finance and research skills from Alex Yang's Finance Skills repository, plus 7 UI/UX design skills from Next Level Builder's UI/UX Pro Max repository.
+Len's Toolkit includes 58 skills: 24 workflow, security, and software engineering skills, 26 finance and research skills from Alex Yang's Finance Skills repository, 7 UI/UX design skills from Next Level Builder's UI/UX Pro Max repository, and Impeccable.
 
 ### Core Workflow and Optimization Skills
 
@@ -244,6 +244,14 @@ Em dash punctuation has been normalized to the toolkit's plain dash style, and s
 - `ui-styling`: Tailwind customization, responsive design, utilities, shadcn components, accessibility, and theming.
 
 See [the UI/UX Skills notice](UI-UX-SKILLS-NOTICE.md) for the source snapshot, copyright, and license information.
+
+### Impeccable
+
+`impeccable` provides frontend design commands such as `critique`, `audit`, and `polish` through a single skill.
+Len's Toolkit bundles Paul Bakaus's Apache-2.0 skill at commit `179c3919db60d1b097268e241c96cd198698a929`, including its playbooks, launchers, license, and notices. [Impeccable 4.13.2 release](https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.2)
+
+After installing or updating Len's Toolkit skills, invoke `$impeccable init` in Codex or `/impeccable init` in Claude Code to capture project design context.
+The launcher downloads and verifies the pinned Impeccable engine on first use when it is unavailable locally.
 
 The shared policy lives in [the AGENTS template](templates/rules/AGENTS.md).
 The [plan template](templates/docs/IMPLEMENTATION_PLAN.md) is used by both CLI plan generation and agent guidance.

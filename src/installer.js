@@ -188,7 +188,14 @@ export function applySkillSync(prepared) {
     for (const { skill, action, write, remove } of actions) {
       const skillDir = path.join(dir, skill);
       for (const file of remove) fs.rmSync(path.join(skillDir, file), { force: true });
-      for (const file of write) copyFile(path.join(BUNDLED_SKILLS_DIR, skill, file), path.join(skillDir, file), true);
+      for (const file of write) {
+        const destination = path.join(skillDir, file);
+        copyFile(path.join(BUNDLED_SKILLS_DIR, skill, file), destination, true);
+        // A package built on Windows has no executable bit to copy.
+        if (process.platform !== 'win32' && skill === 'impeccable' && file === 'scripts/impeccable') {
+          fs.chmodSync(destination, 0o755);
+        }
+      }
       if (remove.length) pruneEmptyDirs(skillDir);
       (report.actions[action] ??= []).push(skill);
     }

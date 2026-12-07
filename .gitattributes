@@ -1,0 +1,8 @@
+# Keep the upstream launchers readable by sh and cmd.exe in every checkout.
+templates/skills/impeccable/scripts/impeccable text eol=lf
+templates/skills/impeccable/scripts/impeccable.cmd text eol=crlf
+
+# Preserve whitespace in these upstream playbooks verbatim.
+templates/skills/impeccable/reference/extract.md whitespace=-blank-at-eof
+templates/skills/impeccable/reference/harden.md whitespace=-blank-at-eol
+templates/skills/impeccable/reference/optimize.md whitespace=-blank-at-eol

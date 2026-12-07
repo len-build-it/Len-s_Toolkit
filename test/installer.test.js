@@ -234,7 +234,7 @@ describe('copyDir', () => {
 });
 
 describe('installSkills', () => {
-  test('local install creates .agents/skills/ with all 57 skill directories', () => {
+  test('local install creates .agents/skills/ with all 58 skill directories', () => {
     const tempDir = createTempDir();
     try {
       const dest = installSkills(tempDir, false, false);
@@ -265,7 +265,8 @@ describe('installSkills', () => {
         'the-pragmatic-programmer',
         'working-effectively-with-legacy-code',
         ...FINANCE_SKILLS,
-        ...UI_UX_SKILLS
+        ...UI_UX_SKILLS,
+        'impeccable'
       ];
       for (const skill of skills) {
         assert.strictEqual(fs.existsSync(path.join(dest, skill)), true, `Skill dir ${skill} should exist`);
@@ -305,7 +306,8 @@ describe('installSkills', () => {
         'the-pragmatic-programmer',
         'working-effectively-with-legacy-code',
         ...FINANCE_SKILLS,
-        ...UI_UX_SKILLS
+        ...UI_UX_SKILLS,
+        'impeccable'
       ];
       for (const skill of skills) {
         const skillMd = path.join(dest, skill, 'SKILL.md');
@@ -347,7 +349,8 @@ describe('installSkills', () => {
         'the-pragmatic-programmer',
         'working-effectively-with-legacy-code',
         ...FINANCE_SKILLS,
-        ...UI_UX_SKILLS
+        ...UI_UX_SKILLS,
+        'impeccable'
       ];
       const entries = fs.readdirSync(dest, { withFileTypes: true })
         .filter((e) => e.isDirectory())
@@ -392,6 +395,29 @@ describe('installSkills', () => {
           assert.match(notice, /https:\/\/github\.com\/nextlevelbuilder\/ui-ux-pro-max-skill/);
           assert.match(license, /Copyright \(c\) 2024 Next Level Builder/);
         }
+      }
+    } finally {
+      cleanup(tempDir);
+    }
+  });
+
+  test('Impeccable installs its playbooks, launchers, and attribution in both skill roots', () => {
+    const tempDir = createTempDir();
+    try {
+      const dest = installSkills(tempDir, false, false);
+      for (const root of [dest, claudeSkillsDir(tempDir)]) {
+        const skillDir = path.join(root, 'impeccable');
+        assert.match(fs.readFileSync(path.join(skillDir, 'SKILL.md'), 'utf8'), /^name: impeccable\r?$/m);
+        assert(fs.existsSync(path.join(skillDir, 'reference', 'critique.md')));
+        assert.match(fs.readFileSync(path.join(skillDir, 'LICENSE'), 'utf8'), /Paul Bakaus/);
+        assert(fs.existsSync(path.join(skillDir, 'NOTICE.md')));
+        assert(fs.existsSync(path.join(skillDir, 'scripts', 'engine-checksums.txt')));
+        const windowsLauncher = fs.readFileSync(path.join(skillDir, 'scripts', 'impeccable.cmd'), 'utf8');
+        assert.match(windowsLauncher, /^@echo off\r\n/);
+        assert(!windowsLauncher.replaceAll('\r\n', '').includes('\n'));
+        const launcher = path.join(skillDir, 'scripts', 'impeccable');
+        assert.match(fs.readFileSync(launcher, 'utf8'), /^#!\/bin\/sh\n/);
+        if (process.platform !== 'win32') fs.accessSync(launcher, fs.constants.X_OK);
       }
     } finally {
       cleanup(tempDir);
@@ -486,7 +512,7 @@ describe('updateSkills', () => {
         const record = JSON.parse(text);
         assert(text.endsWith('\n'));
         assert.deepStrictEqual(Object.keys(record.skills), Object.keys(record.skills).slice().sort());
-        assert.strictEqual(Object.keys(record.skills).length, 57);
+        assert.strictEqual(Object.keys(record.skills).length, 58);
         assert.match(record.skills.spec.files['SKILL.md'], /^[0-9a-f]{64}$/);
       }
     } finally {
