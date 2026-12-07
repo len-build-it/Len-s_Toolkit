@@ -31,7 +31,9 @@ A phase is complete only when its checks pass and Git confirms a successful comm
 Use a unique conventional phase commit message as the checkpoint reference; verify its hash from Git after committing.
 Do not make extra commits just to insert a commit's own hash into that same commit.
 Continue to the next approved phase after the checkpoint succeeds.
-A failed check or commit leaves the phase incomplete; interrupted or failing work stays uncommitted.
+A failed, skipped, or unavailable required check blocks the phase checkpoint and any dependent work.
+Retry fixable failures within the recovery limit and rerun the required checks before committing.
+Interrupted or failing work stays uncommitted, and a failed commit leaves the phase incomplete.
 Update the current handoff with completed work, unfinished work, actual checks, attempts, and the next action before ending a session.
 Never push, reset, discard edits, or overwrite working features without explicit authorization.
 

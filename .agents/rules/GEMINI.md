@@ -27,7 +27,7 @@ The project workflow follows three disciplined pillars: **Council Ideation**,
   2. 🧪 **Verification Gate:** Exact command to run tests/types.
   3. 🔍 **Review Gate:** Verify 0 unrequested dependencies added (Ponytail check).
   4. 📦 **Git Checkpoint:** Atomic git commit with conventional commit format.
-  5. 🛑 **HARD STOP:** Pause execution, present the phase summary to Len, and wait for explicit confirmation before starting the next phase.
+  5. **Continue automatically** to the next approved phase after every required check passes and the reviewed phase commit succeeds.
 
 ---
 

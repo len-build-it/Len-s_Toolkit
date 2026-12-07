@@ -38,6 +38,7 @@ State: Awaiting approval
 
 Checkpoint message: [Choose a conventional commit message for this phase]
 Phase completion requires all gates and a successful commit; the message identifies the checkpoint without needing its own hash inside the commit.
+Run every required check and record a passing result before committing or starting dependent work.
 Continue automatically to the next approved phase.
 
 ## Recovery

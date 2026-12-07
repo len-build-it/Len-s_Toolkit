@@ -30,6 +30,7 @@ Present the feature spec and plan to Len for chat approval and record exact appr
 Reread the approved files and reconcile plan state with actual Git status and evidence.
 Do not treat a checked box as proof that a command ran or a commit succeeded.
 Implement only the approved phase, verify with its required commands or scenarios, and review the diff for correctness and Ponytail simplicity.
+Run every required check and resolve failures before committing or starting dependent work.
 Update evidence, task progress, and handoff; stage only the reviewed phase paths and verify the staged diff.
 Complete the checkpoint only when Git confirms the phase commit succeeded.
 Proceed automatically through the remaining approved phases without requesting routine sign-off.
